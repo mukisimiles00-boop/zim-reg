@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Chatbot Admin Interface</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <h1>Admin Dashboard</h1>
+      <p>WhatsApp Chatbot registration monitor</p>
+    </header>
+
+    <section class="stats">
+      <div class="card">
+        <h2>Messages</h2>
+        <span id="totalMessages">0</span>
+      </div>
+      <div class="card">
+        <h2>Active Sessions</h2>
+        <span id="activeSessions">0</span>
+      </div>
+      <div class="card">
+        <h2>Registered Records</h2>
+        <span id="registeredCount">0</span>
+      </div>
+      <div class="card">
+        <h2>Pending Validation</h2>
+        <span id="pendingCount">0</span>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <div class="left-panel">
+        <section class="message-panel">
+          <h2>Chat Activity</h2>
+          <div class="message-log" id="messageLog"></div>
+        </section>
+
+        <section class="dummy-webhook">
+          <h2>Simulate WhatsApp message</h2>
+          <form id="webhookForm">
+            <input type="text" id="sender" placeholder="Sender phone number" required />
+            <input type="text" id="message" placeholder="Incoming text" required />
+            <button type="submit" class="primary">Send</button>
+          </form>
+          <p class="hint">Flow: bot asks name → bot asks documents → record created</p>
+        </section>
+      </div>
+
+      <aside class="right-panel">
+        <h2>Document Files</h2>
+        <div class="search-bar">
+          <input id="searchInput" type="text" placeholder="Search by name or reg no" />
+        </div>
+        <div class="record-list" id="recordList"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
